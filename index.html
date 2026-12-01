@@ -105,7 +105,7 @@
             font-weight: 500;
         }
 
-        /* Contenedor principal más compacto */
+        /* Contenedor principal */
         .container {
             max-width: 1240px;
             width: 100%;
@@ -117,7 +117,7 @@
             align-items: start;
         }
 
-        /* Mapa más contenido */
+        /* Mapa */
         #map {
             width: 100%;
             height: 450px;
@@ -165,7 +165,7 @@
             flex-shrink: 0;
         }
 
-        /* Panel lateral más compacto */
+        /* Panel lateral */
         .sidebar {
             background: var(--bg-card);
             padding: 1.15rem 1.25rem;
@@ -265,7 +265,7 @@
             transform: translateY(0);
         }
 
-        /* Sección inferior: Quiénes somos con foto sin recortar cabezas */
+        /* Sección inferior: Quiénes somos con encuadre superior para no recortar cabezas */
         .about-section {
             max-width: 1240px;
             width: 100%;
@@ -454,7 +454,7 @@
 
     <section class="about-section" aria-labelledby="quienes-somos-titulo">
         <div class="about-card">
-            <img src="https://i.ibb.co/m5hsLyk8/protopia.jpg" alt="Equipo y trabajo de campo en Protopía Fracrán" class="about-photo" onerror="this.style.display='none';">
+            <img src="https://i.ibb.co/m5hsLyk8/protopia.jpg" alt="Equipo y trabajo de campo en Protopía Fracrán" class="about-photo">
             <div class="about-content">
                 <h2 id="quienes-somos-titulo">Quiénes somos</h2>
                 <p>
@@ -485,9 +485,9 @@
         const _supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // ==========================================
-        // 2. INICIALIZAR EL MAPA Y LEYENDA DE pH
+        // 2. INICIALIZAR EL MAPA (VISTA MISIONES) Y LEYENDA DE pH
         // ==========================================
-        const map = L.map('map').setView([-26.743, -54.2978], 11);
+        const map = L.map('map').setView([-26.85, -54.65], 8);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
