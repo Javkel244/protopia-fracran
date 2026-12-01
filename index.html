@@ -43,11 +43,11 @@
             line-height: 1.5;
         }
 
-        /* Encabezado con logo y título destacados */
+        /* Encabezado con logo en punto intermedio (156px) y título destacados */
         header {
             background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
             color: #ffffff;
-            padding: 1.35rem 1.75rem;
+            padding: 1.15rem 1.75rem;
             box-shadow: var(--shadow-sm);
         }
 
@@ -64,14 +64,14 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 1.3rem;
+            gap: 1.35rem;
         }
 
         .logo-img {
-            width: 108px;
-            height: 108px;
-            min-width: 108px;
-            min-height: 108px;
+            width: 156px;
+            height: 156px;
+            min-width: 156px;
+            min-height: 156px;
             border-radius: 50%;
             object-fit: cover;
             background-color: #ffffff;
@@ -265,7 +265,7 @@
             transform: translateY(0);
         }
 
-        /* Sección inferior: Quiénes somos */
+        /* Sección inferior: Quiénes somos con foto sin recortar cabezas */
         .about-section {
             max-width: 1240px;
             width: 100%;
@@ -280,16 +280,31 @@
             border: 1px solid var(--border-color);
             border-left: 5px solid var(--accent);
             padding: 1.25rem 1.5rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.35rem;
+            align-items: center;
         }
 
-        .about-card h2 {
+        .about-photo {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center 12%;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: block;
+        }
+
+        .about-content h2 {
             font-size: 1.25rem;
             color: var(--primary);
             font-weight: 800;
             margin-bottom: 0.55rem;
         }
 
-        .about-card p {
+        .about-content p {
             font-size: 0.95rem;
             color: var(--text-main);
             line-height: 1.6;
@@ -357,14 +372,20 @@
             }
 
             .logo-img {
-                width: 84px;
-                height: 84px;
-                min-width: 84px;
-                min-height: 84px;
+                width: 104px;
+                height: 104px;
+                min-width: 104px;
+                min-height: 104px;
             }
 
             .about-card {
+                grid-template-columns: 1fr;
                 padding: 1.05rem 1.15rem;
+            }
+
+            .about-photo {
+                height: 240px;
+                object-position: center 12%;
             }
         }
     </style>
@@ -433,10 +454,13 @@
 
     <section class="about-section" aria-labelledby="quienes-somos-titulo">
         <div class="about-card">
-            <h2 id="quienes-somos-titulo">Quiénes somos</h2>
-            <p>
-                <strong>Protopía Fracrán</strong> es un proyecto desarrollado en la <strong>Sede Maker de Fracrán, Misiones</strong>, donde combinamos trabajo territorial, análisis de suelo con <strong>pH-metro comercial</strong> y registro digital abierto para mapear la acidez de los suelos del municipio. Impulsados por el compromiso ambiental y el aprendizaje colaborativo, reunimos mediciones, coordenadas, observaciones y registros fotográficos con la mirada puesta en acompañar a productores, familias e instituciones locales y, a futuro, orientar acciones de mejora del suelo adaptadas a cada cultivo.
-            </p>
+            <img src="https://i.ibb.co/m5hsLyk8/protopia.jpg" alt="Equipo y trabajo de campo en Protopía Fracrán" class="about-photo" onerror="this.style.display='none';">
+            <div class="about-content">
+                <h2 id="quienes-somos-titulo">Quiénes somos</h2>
+                <p>
+                    <strong>Protopía Fracrán</strong> es un proyecto desarrollado en la <strong>Sede Maker de Fracrán, Misiones</strong>, donde combinamos trabajo territorial, análisis de suelo con <strong>pH-metro comercial</strong> y registro digital abierto para mapear la acidez de los suelos del municipio. Impulsados por el compromiso ambiental y el aprendizaje colaborativo, reunimos mediciones, coordenadas, observaciones y registros fotográficos con la mirada puesta en acompañar a productores, familias e instituciones locales y, a futuro, orientar acciones de mejora del suelo adaptadas a cada cultivo.
+                </p>
+            </div>
         </div>
     </section>
 
@@ -463,7 +487,7 @@
         // ==========================================
         // 2. INICIALIZAR EL MAPA Y LEYENDA DE pH
         // ==========================================
-        const map = L.map('map').setView([-26.80, -54.20], 11);
+        const map = L.map('map').setView([-26.743, -54.2978], 11);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
